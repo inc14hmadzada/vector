@@ -4,7 +4,7 @@ A private, browser-based WhatsApp chat catch-up tool. Paste messages or load a `
 
 ## Run
 
-Open `index.html` in a modern browser. No build step, dependencies, account, or server is required. The sample chat works immediately. Clipboard copying requires a secure browser context (for example, localhost or HTTPS); if clipboard access is unavailable, the summary can still be selected and copied manually.
+Open `index.html` in a modern browser. No build step, dependencies, account, or server is required. The sample chat works immediately. Copy uses the browser clipboard when available and falls back to a local copy method; if both are blocked, the summary can still be selected and copied manually.
 
 ## Languages and translation
 

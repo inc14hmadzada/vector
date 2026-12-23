@@ -4,12 +4,13 @@ const translations = {
     privacy: "Private by design. Your chat stays right here in your browser.", language: "Language", workspaceKicker: "LET'S GET YOU CAUGHT UP", workspaceTitle: "Start with your chat",
     trySample: "Try a sample chat", pasteTitle: "Paste your messages", pasteHint: "Drop in a chat export or paste messages below.", upload: "Upload .txt",
     pastePlaceholder: "Paste your WhatsApp chat here…", noMessages: "No messages yet", messageCount: "{count} messages", clear: "Clear", summarize: "Summarize chat",
-    localNote: "No WhatsApp connection. Nothing is uploaded or saved.", summaryTitle: "Your catch-up", summaryHint: "Your useful bits will show up here.", copy: "Copy", copied: "Copied!",
-    emptyTitle: "A little clarity is one paste away.", emptyHint: "Highlights, action items, and decisions — all in one place.",
-    highlights: "Highlights", actions: "Action items", decisions: "Decisions", translationNote: "Labels are translated; original chat messages are kept as written.",
-    rulesNote: "Rule-based summaries can miss context. Always double-check important details.", footerNote: "A calmer way to catch up.", footerPrivacy: "Made for privacy · Not affiliated with WhatsApp",
+    localNote: "Private. Stays in this browser.", summaryTitle: "Your catch-up", summaryHint: "Highlights and tasks appear here.", copy: "Copy", copied: "Copied!",
+    emptyTitle: "Add a chat to get started.", emptyHint: "Highlights, tasks, and decisions.",
+    summaryUpdated: "Chat changed. Summarize again.",
+    highlights: "Highlights", actions: "Action items", decisions: "Decisions",
+    rulesNote: "Rule-based. Check key details.", footerNote: "A calmer way to catch up.", footerPrivacy: "Private · Not affiliated with WhatsApp",
     chooseChat: "Paste or upload a chat first.", fileError: "Please choose a .txt chat export.", readError: "That file couldn't be read. Please try another .txt file.",
-    themeDark: "Switch to dark mode", themeLight: "Switch to light mode", clipboardError: "Clipboard access is unavailable. Select and copy the summary manually.",
+    themeDark: "Switch to dark mode", themeLight: "Switch to light mode", clipboardError: "Copy failed. Select the summary to copy.",
     summaryOverview: "{messages} messages reviewed · {highlights} highlights · {actions} possible actions · {decisions} decisions",
     noneFound: "No clear items found.", noHighlights: "No standout messages detected.", noActions: "No possible action items detected.", noDecisions: "No clear decisions detected."
   },
@@ -18,12 +19,13 @@ const translations = {
     privacy: "Məxfilik əsasdır. Çatınız brauzerinizdə qalır.", language: "Dil", workspaceKicker: "SİZİ MƏLUMATLANDIRAQ", workspaceTitle: "Çatınızla başlayın",
     trySample: "Nümunə çata baxın", pasteTitle: "Mesajları yapışdırın", pasteHint: "Çat ixracını əlavə edin və ya mesajları aşağıya yapışdırın.", upload: ".txt yüklə",
     pastePlaceholder: "WhatsApp çatınızı bura yapışdırın…", noMessages: "Hələ mesaj yoxdur", messageCount: "{count} mesaj", clear: "Təmizlə", summarize: "Çatı xülasə et",
-    localNote: "WhatsApp-a qoşulmur. Heç nə yüklənmir və saxlanmır.", summaryTitle: "Çatın xülasəsi", summaryHint: "Vacib məqamlar burada görünəcək.", copy: "Kopyala", copied: "Kopyalandı!",
-    emptyTitle: "Aydınlıq üçün bir dəfə yapışdırmaq kifayətdir.", emptyHint: "Əsas məqamlar, tapşırıqlar və qərarlar — hamısı bir yerdə.",
-    highlights: "Əsas məqamlar", actions: "Tapşırıqlar", decisions: "Qərarlar", translationNote: "Başlıqlar tərcümə olunub; orijinal mesajlar olduğu kimi saxlanılır.",
-    rulesNote: "Qayda əsaslı xülasələr konteksti qaçıra bilər. Vacib detalları yoxlayın.", footerNote: "Çatı rahat izləyin.", footerPrivacy: "Məxfilik üçün hazırlanıb · WhatsApp ilə əlaqəsi yoxdur",
+    localNote: "Məxfi. Brauzerdə qalır.", summaryTitle: "Çatın xülasəsi", summaryHint: "Əsas məqamlar və tapşırıqlar burada.", copy: "Kopyala", copied: "Kopyalandı!",
+    emptyTitle: "Başlamaq üçün çat əlavə edin.", emptyHint: "Məqamlar, tapşırıqlar və qərarlar.",
+    summaryUpdated: "Çat dəyişdi. Yenidən xülasə edin.",
+    highlights: "Əsas məqamlar", actions: "Tapşırıqlar", decisions: "Qərarlar",
+    rulesNote: "Qayda əsaslıdır. Vacib detalları yoxlayın.", footerNote: "Çatı rahat izləyin.", footerPrivacy: "Məxfi · WhatsApp ilə əlaqəsi yoxdur",
     chooseChat: "Əvvəlcə çat yapışdırın və ya yükləyin.", fileError: "Zəhmət olmasa, .txt çat ixracı seçin.", readError: "Fayl oxunmadı. Başqa .txt faylı sınayın.",
-    themeDark: "Qaranlıq rejimə keç", themeLight: "İşıqlı rejimə keç", clipboardError: "Mübadilə buferinə giriş mümkün deyil. Xülasəni seçib özünüz kopyalayın.",
+    themeDark: "Qaranlıq rejimə keç", themeLight: "İşıqlı rejimə keç", clipboardError: "Kopyalanmadı. Xülasəni seçib kopyalayın.",
     summaryOverview: "{messages} mesaj nəzərdən keçirildi · {highlights} əsas məqam · {actions} mümkün tapşırıq · {decisions} qərar",
     noneFound: "Aydın element tapılmadı.", noHighlights: "Seçilən mesaj aşkarlanmadı.", noActions: "Mümkün tapşırıq aşkarlanmadı.", noDecisions: "Aydın qərar aşkarlanmadı."
   },
@@ -32,12 +34,13 @@ const translations = {
     privacy: "Конфиденциальность прежде всего. Чат остаётся в браузере.", language: "Язык", workspaceKicker: "ДАВАЙТЕ БЫСТРО ВСЁ ВСПОМНИМ", workspaceTitle: "Начните с чата",
     trySample: "Попробовать пример", pasteTitle: "Вставьте сообщения", pasteHint: "Загрузите экспорт чата или вставьте сообщения ниже.", upload: "Загрузить .txt",
     pastePlaceholder: "Вставьте сюда переписку WhatsApp…", noMessages: "Пока нет сообщений", messageCount: "{count} сообщ.", clear: "Очистить", summarize: "Сделать сводку",
-    localNote: "Без подключения к WhatsApp. Данные не отправляются и не сохраняются.", summaryTitle: "Краткая сводка", summaryHint: "Здесь появится всё важное.", copy: "Копировать", copied: "Скопировано!",
-    emptyTitle: "Чтобы навести порядок, достаточно вставить чат.", emptyHint: "Главное, задачи и решения — в одном месте.",
-    highlights: "Главное", actions: "Задачи", decisions: "Решения", translationNote: "Заголовки переведены; исходные сообщения сохранены без изменений.",
-    rulesNote: "Автоматическая сводка может упустить контекст. Проверяйте важные детали.", footerNote: "Спокойно следите за чатом.", footerPrivacy: "Для вашей конфиденциальности · Не связано с WhatsApp",
+    localNote: "Лично. Только в браузере.", summaryTitle: "Краткая сводка", summaryHint: "Здесь главное и задачи.", copy: "Копировать", copied: "Скопировано!",
+    emptyTitle: "Добавьте чат, чтобы начать.", emptyHint: "Главное, задачи и решения.",
+    summaryUpdated: "Чат изменён. Создайте сводку заново.",
+    highlights: "Главное", actions: "Задачи", decisions: "Решения",
+    rulesNote: "Сводка по правилам. Проверьте важное.", footerNote: "Спокойно следите за чатом.", footerPrivacy: "Приватно · Не связано с WhatsApp",
     chooseChat: "Сначала вставьте или загрузите чат.", fileError: "Выберите файл экспорта чата в формате .txt.", readError: "Не удалось прочитать файл. Попробуйте другой файл .txt.",
-    themeDark: "Включить тёмную тему", themeLight: "Включить светлую тему", clipboardError: "Нет доступа к буферу обмена. Выделите сводку и скопируйте её вручную.",
+    themeDark: "Включить тёмную тему", themeLight: "Включить светлую тему", clipboardError: "Не скопировано. Выделите сводку вручную.",
     summaryOverview: "Сообщений: {messages} · Главное: {highlights} · Возможных задач: {actions} · Решений: {decisions}",
     noneFound: "Явных пунктов не найдено.", noHighlights: "Особых сообщений не найдено.", noActions: "Возможных задач не найдено.", noDecisions: "Явных решений не найдено."
   },
@@ -46,12 +49,13 @@ const translations = {
     privacy: "Gizlilik önceliğimiz. Sohbetiniz tarayıcınızda kalır.", language: "Dil", workspaceKicker: "SİZİ HEMEN BİLGİLENDİRELİM", workspaceTitle: "Sohbetinizle başlayın",
     trySample: "Örnek sohbeti deneyin", pasteTitle: "Mesajlarınızı yapıştırın", pasteHint: "Sohbet dışa aktarımını yükleyin veya mesajları aşağıya yapıştırın.", upload: ".txt yükle",
     pastePlaceholder: "WhatsApp sohbetinizi buraya yapıştırın…", noMessages: "Henüz mesaj yok", messageCount: "{count} mesaj", clear: "Temizle", summarize: "Sohbeti özetle",
-    localNote: "WhatsApp bağlantısı yok. Hiçbir şey yüklenmez veya kaydedilmez.", summaryTitle: "Sohbet özeti", summaryHint: "Önemli noktalar burada görünecek.", copy: "Kopyala", copied: "Kopyalandı!",
-    emptyTitle: "Biraz netlik için sohbeti yapıştırmanız yeterli.", emptyHint: "Öne çıkanlar, yapılacaklar ve kararlar — hepsi bir arada.",
-    highlights: "Öne çıkanlar", actions: "Yapılacaklar", decisions: "Kararlar", translationNote: "Başlıklar çevrildi; sohbet mesajları orijinal hâliyle korunur.",
-    rulesNote: "Kural tabanlı özetler bağlamı kaçırabilir. Önemli ayrıntıları mutlaka kontrol edin.", footerNote: "Sohbeti daha rahat takip edin.", footerPrivacy: "Gizlilik için tasarlandı · WhatsApp ile bağlantısı yoktur",
+    localNote: "Gizli. Tarayıcıda kalır.", summaryTitle: "Sohbet özeti", summaryHint: "Önemli noktalar ve işler burada.", copy: "Kopyala", copied: "Kopyalandı!",
+    emptyTitle: "Başlamak için sohbet ekleyin.", emptyHint: "Öne çıkanlar, işler ve kararlar.",
+    summaryUpdated: "Sohbet değişti. Özeti yenileyin.",
+    highlights: "Öne çıkanlar", actions: "Yapılacaklar", decisions: "Kararlar",
+    rulesNote: "Kurallara dayalıdır. Önemli bilgileri kontrol edin.", footerNote: "Sohbeti daha rahat takip edin.", footerPrivacy: "Gizli · WhatsApp ile bağlantısı yoktur",
     chooseChat: "Önce bir sohbet yapıştırın veya yükleyin.", fileError: "Lütfen .txt sohbet dışa aktarım dosyası seçin.", readError: "Dosya okunamadı. Başka bir .txt dosyası deneyin.",
-    themeDark: "Koyu moda geç", themeLight: "Açık moda geç", clipboardError: "Panoya erişilemiyor. Özeti seçip elle kopyalayın.",
+    themeDark: "Koyu moda geç", themeLight: "Açık moda geç", clipboardError: "Kopyalanamadı. Özeti seçip kopyalayın.",
     summaryOverview: "{messages} mesaj incelendi · {highlights} öne çıkan · {actions} olası yapılacak · {decisions} karar",
     noneFound: "Belirgin bir madde bulunamadı.", noHighlights: "Öne çıkan mesaj bulunamadı.", noActions: "Olası yapılacak bulunamadı.", noDecisions: "Belirgin karar bulunamadı."
   },
@@ -60,12 +64,13 @@ const translations = {
     privacy: "隐私优先。聊天内容仅保留在浏览器中。", language: "语言", workspaceKicker: "快速了解聊天重点", workspaceTitle: "从聊天记录开始",
     trySample: "试试示例聊天", pasteTitle: "粘贴聊天消息", pasteHint: "上传聊天导出文件，或在下方粘贴消息。", upload: "上传 .txt",
     pastePlaceholder: "在此粘贴 WhatsApp 聊天记录…", noMessages: "暂无消息", messageCount: "{count} 条消息", clear: "清空", summarize: "生成摘要",
-    localNote: "不会连接 WhatsApp。内容不会上传或保存。", summaryTitle: "聊天摘要", summaryHint: "重点内容将显示在这里。", copy: "复制", copied: "已复制！",
-    emptyTitle: "粘贴聊天记录，快速理清重点。", emptyHint: "重点消息、待办事项和决定，一目了然。",
-    highlights: "重点消息", actions: "待办事项", decisions: "已做决定", translationNote: "分类标题已翻译；聊天原文保持不变。",
-    rulesNote: "规则摘要可能遗漏上下文，请务必核实重要信息。", footerNote: "轻松跟上聊天进度。", footerPrivacy: "注重隐私 · 与 WhatsApp 无关",
+    localNote: "仅在本浏览器处理。", summaryTitle: "聊天摘要", summaryHint: "重点和待办事项会显示在这里。", copy: "复制", copied: "已复制！",
+    emptyTitle: "添加聊天记录以开始。", emptyHint: "重点、待办和决定。",
+    summaryUpdated: "聊天记录已更改，请重新生成摘要。",
+    highlights: "重点消息", actions: "待办事项", decisions: "已做决定",
+    rulesNote: "规则生成，请核对重要信息。", footerNote: "轻松跟上聊天进度。", footerPrivacy: "注重隐私 · 与 WhatsApp 无关",
     chooseChat: "请先粘贴或上传聊天记录。", fileError: "请选择 .txt 格式的聊天导出文件。", readError: "无法读取该文件，请尝试其他 .txt 文件。",
-    themeDark: "切换到深色模式", themeLight: "切换到浅色模式", clipboardError: "无法访问剪贴板，请手动选择并复制摘要。",
+    themeDark: "切换到深色模式", themeLight: "切换到浅色模式", clipboardError: "复制失败，请手动选择摘要复制。",
     summaryOverview: "已查看 {messages} 条消息 · {highlights} 条重点 · {actions} 项可能待办 · {decisions} 项决定",
     noneFound: "未发现明确内容。", noHighlights: "未发现突出消息。", noActions: "未发现可能的待办事项。", noDecisions: "未发现明确决定。"
   }
@@ -134,6 +139,7 @@ const elements = {
 
 let currentLanguage = "en";
 let currentSummary = "";
+let summaryNeedsUpdate = false;
 let copyTimer;
 
 function t(key, values = {}) {
@@ -154,6 +160,8 @@ function applyLanguage(language) {
     node.placeholder = t(node.dataset.i18nPlaceholder);
   });
   elements.language.value = currentLanguage;
+  document.querySelector("#empty-results p").textContent = t(summaryNeedsUpdate ? "summaryUpdated" : "emptyTitle");
+  document.querySelector("#empty-results > span").textContent = t(summaryNeedsUpdate ? "summaryHint" : "emptyHint");
   updateMessageCount();
   updateThemeLabel();
   if (currentSummary) renderSummary(createSummary(elements.input.value));
@@ -164,20 +172,30 @@ function updateMessageCount() {
   elements.count.textContent = count ? t("messageCount", { count }) : t("noMessages");
 }
 
+const exportHeader = /^\u200e?\[?(\d{1,4}[./-]\d{1,2}[./-]\d{2,4}),?\s+(\d{1,2}:\d{2}(?::\d{2})?(?:[\s\u202f]?[APap][.]?[Mm][.]?)?)\]?\s*[-–]\s*(.*)$/;
+
 function parseMessages(raw) {
+  const lines = raw.split(/\r?\n/);
+  const isExport = lines.some((line) => exportHeader.test(line.trim()));
   const messages = [];
-  const datePattern = /^\u200e?\[?\d{1,4}[./-]\d{1,2}[./-]\d{1,4},?\s+\d{1,2}:\d{2}(?:\s?[APap][.]?[Mm][.]?)?\]?\s*[-–]\s*/;
-  const bracketPattern = /^\u200e?\[\d{1,2}\/\d{1,2}\/\d{2,4},\s*\d{1,2}:\d{2}(?:\s?[APap][Mm])?\]\s*/;
   for (const rawLine of raw.split(/\r?\n/)) {
     const line = rawLine.trim();
     if (!line) continue;
-    const match = line.match(bracketPattern) || line.match(datePattern);
-    const content = match ? line.slice(match[0].length) : line;
-    const separator = content.indexOf(": ");
-    const hasSpeaker = separator > 0 && separator < 70;
-    const speaker = hasSpeaker ? content.slice(0, separator).trim() : "";
-    const text = hasSpeaker ? content.slice(separator + 2).trim() : content;
-    if (text) messages.push({ speaker, text, original: line });
+    const header = line.match(exportHeader);
+    if (!header && isExport && messages.length) {
+      messages[messages.length - 1].text += `\n${line}`;
+      continue;
+    }
+
+    const content = header ? header[3] : line;
+    const senderMatch = content.match(/^([^:]{1,70}):\s+([\s\S]*)$/);
+    const text = senderMatch ? senderMatch[2].trim() : content;
+    if (!text || /^(Messages and calls are end-to-end encrypted|This message was deleted\.?)$/i.test(text)) continue;
+    messages.push({
+      speaker: senderMatch ? senderMatch[1].replace(/^~/, "").trim() : "",
+      time: header ? header[2].trim() : "",
+      text
+    });
   }
   return messages;
 }
@@ -221,13 +239,32 @@ function appendList(list, items, emptyText) {
   const entries = items.length ? items : [{ text: emptyText, empty: true }];
   for (const item of entries) {
     const li = document.createElement("li");
-    li.textContent = item.text;
-    if (item.empty) li.className = "empty-category";
+    li.className = item.empty ? "empty-category" : list.id === "highlights-list" ? "highlight-item" : "summary-item";
+    if (item.empty) {
+      li.textContent = item.text;
+    } else {
+      if (item.speaker || item.time) {
+        const meta = document.createElement("span");
+        meta.className = "message-meta";
+        meta.textContent = [item.speaker, item.time].filter(Boolean).join(" · ");
+        li.append(meta);
+      }
+      const text = document.createElement("span");
+      text.className = "message-text";
+      text.textContent = item.text;
+      li.append(text);
+    }
     list.append(li);
   }
 }
 
+function formatMessage(item) {
+  const source = item.speaker ? `${item.speaker}${item.time ? ` · ${item.time}` : ""}: ` : "";
+  return `${source}${item.text}`;
+}
+
 function renderSummary(summary) {
+  summaryNeedsUpdate = false;
   elements.empty.hidden = true;
   elements.content.hidden = false;
   elements.subtitle.textContent = t("summaryHint");
@@ -248,7 +285,7 @@ function renderSummary(summary) {
 }
 
 function summaryText(summary) {
-  const label = (key, items, emptyText) => `${t(key)}\n${items.length ? items.map((item) => `• ${item.text}`).join("\n") : `• ${emptyText}`}`;
+  const label = (key, items, emptyText) => `${t(key)}\n${items.length ? items.map((item) => `• ${formatMessage(item)}`).join("\n") : `• ${emptyText}`}`;
   return [
     "Groupglance — " + t("summaryTitle"),
     t("summaryOverview", {
@@ -266,6 +303,16 @@ function summaryText(summary) {
     "",
     t("rulesNote")
   ].join("\n");
+}
+
+function resetSummary(updated = false) {
+  currentSummary = "";
+  summaryNeedsUpdate = updated;
+  elements.empty.hidden = false;
+  elements.content.hidden = true;
+  elements.copy.disabled = true;
+  document.querySelector("#empty-results p").textContent = updated ? t("summaryUpdated") : t("emptyTitle");
+  document.querySelector("#empty-results > span").textContent = updated ? t("summaryHint") : t("emptyHint");
 }
 
 function summarize() {
@@ -298,15 +345,13 @@ document.querySelector("#clear-button").addEventListener("click", () => {
   elements.input.value = "";
   elements.error.hidden = true;
   elements.count.textContent = t("noMessages");
-  elements.empty.hidden = false;
-  elements.content.hidden = true;
-  elements.copy.disabled = true;
-  currentSummary = "";
+  resetSummary();
   elements.input.focus();
 });
 elements.input.addEventListener("input", () => {
   elements.error.hidden = true;
   updateMessageCount();
+  if (currentSummary) resetSummary(true);
 });
 elements.file.addEventListener("change", async () => {
   const file = elements.file.files[0];
@@ -321,6 +366,7 @@ elements.file.addEventListener("change", async () => {
     elements.input.value = await file.text();
     elements.error.hidden = true;
     updateMessageCount();
+    resetSummary(Boolean(currentSummary));
   } catch {
     elements.error.textContent = t("readError");
     elements.error.hidden = false;
@@ -341,7 +387,21 @@ elements.theme.addEventListener("click", () => {
 elements.copy.addEventListener("click", async () => {
   if (!currentSummary) return;
   try {
-    await navigator.clipboard.writeText(summaryText(currentSummary));
+    const text = summaryText(currentSummary);
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const temporary = document.createElement("textarea");
+      temporary.value = text;
+      temporary.setAttribute("readonly", "");
+      temporary.style.position = "fixed";
+      temporary.style.opacity = "0";
+      document.body.append(temporary);
+      temporary.select();
+      const copied = document.execCommand("copy");
+      temporary.remove();
+      if (!copied) throw new Error("Clipboard copy was declined.");
+    }
     const label = elements.copy.querySelector("span");
     label.textContent = t("copied");
     clearTimeout(copyTimer);
