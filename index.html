@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f4">
+    <meta name="description" content="Catch up on a WhatsApp group chat with a private, browser-based summary.">
+    <title>Groupglance — your chat, caught up</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Groupglance home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>groupglance</span>
+        </a>
+        <div class="topbar-controls">
+          <label class="sr-only" for="language-select" data-i18n="language">Language</label>
+          <span class="language-icon" aria-hidden="true">文</span>
+          <select id="language-select" class="language-select" aria-label="Summary language">
+            <option value="en">English</option>
+            <option value="az">Azərbaycanca</option>
+            <option value="ru">Русский</option>
+            <option value="tr">Türkçe</option>
+            <option value="zh">中文</option>
+          </select>
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+            <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.7"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+            <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.6 8.6 0 0 1 8.9 3.8 8.8 8.8 0 1 0 20.2 15.1Z"></path></svg>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="page-title">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="status-dot"></span><span data-i18n="heroEyebrow">YOUR GROUP CHAT, AT A GLANCE</span></div>
+            <h1 id="page-title" data-i18n="title">The group chat<br><span>catch-up.</span></h1>
+            <p class="hero-description" data-i18n="description">All the important bits, without the endless scroll. Drop in a chat and get straight to what matters.</p>
+            <div class="privacy-note">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 3.8 5v4.4c0 3.7 2.6 6.7 6.2 8.1 3.6-1.4 6.2-4.4 6.2-8.1V5L10 2.5Zm-2.6 7.6 1.8 1.8 3.5-3.7"></path></svg>
+              <span data-i18n="privacy">Private by design. Your chat stays right here in your browser.</span>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="chat-card">
+              <div class="chat-card-top"><span class="chat-avatar">✳</span><span><b>Weekend plans</b><small>group chat</small></span><span class="chat-dots">•••</span></div>
+              <div class="chat-bubble bubble-one"><span class="bubble-avatar avatar-peach">M</span><span>Found a spot for Saturday!<small>10:42</small></span></div>
+              <div class="chat-bubble bubble-two"><span class="bubble-avatar avatar-lilac">J</span><span>I'll book a table for 7 🌿<small>10:45</small></span></div>
+              <div class="chat-bubble bubble-three"><span class="bubble-avatar avatar-mint">A</span><span>Perfect, see you there!<small>10:47</small></span></div>
+              <div class="summary-chip"><span class="chip-spark">✦</span><span><b>You're all caught up</b><small>3 useful updates found</small></span><span class="chip-check">✓</span></div>
+            </div>
+            <span class="decor decor-star">✳</span><span class="decor decor-dot"></span><span class="decor decor-spark">✦</span>
+          </div>
+        </section>
+
+        <section class="workspace" aria-label="Chat summarizer">
+          <div class="workspace-heading">
+            <div><div class="section-kicker" data-i18n="workspaceKicker">LET'S GET YOU CAUGHT UP</div><h2 data-i18n="workspaceTitle">Start with your chat</h2></div>
+            <button id="sample-button" class="sample-button" type="button"><span aria-hidden="true">✦</span><span data-i18n="trySample">Try a sample chat</span><span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="workspace-grid">
+            <section class="input-panel panel" aria-labelledby="input-title">
+              <div class="panel-heading">
+                <div class="panel-title-wrap"><span class="panel-icon input-icon" aria-hidden="true">↙</span><div><h3 id="input-title" data-i18n="pasteTitle">Paste your messages</h3><p data-i18n="pasteHint">Drop in a chat export or paste messages below.</p></div></div>
+                <label class="upload-button" for="file-input"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13V3m0 0L6.5 6.5M10 3l3.5 3.5M4 12.5v3A1.5 1.5 0 0 0 5.5 17h9a1.5 1.5 0 0 0 1.5-1.5v-3"></path></svg><span data-i18n="upload">Upload .txt</span></label>
+                <input id="file-input" class="sr-only" type="file" accept=".txt,text/plain">
+              </div>
+              <textarea id="chat-input" data-i18n-placeholder="pastePlaceholder" placeholder="Paste your WhatsApp chat here…" spellcheck="false"></textarea>
+              <div class="input-footer"><span id="message-count" data-i18n="noMessages">No messages yet</span><button id="clear-button" class="text-button" type="button" data-i18n="clear">Clear</button></div>
+              <div id="input-error" class="input-error" role="alert" hidden></div>
+              <button id="summarize-button" class="primary-button" type="button"><span data-i18n="summarize">Summarize chat</span><span aria-hidden="true">→</span></button>
+              <p class="input-disclaimer"><span aria-hidden="true">✧</span><span data-i18n="localNote">No WhatsApp connection. Nothing is uploaded or saved.</span></p>
+            </section>
+
+            <section class="results-panel panel" aria-labelledby="results-title" aria-live="polite">
+              <div class="results-heading">
+                <div class="panel-title-wrap"><span class="panel-icon results-icon" aria-hidden="true">✦</span><div><h3 id="results-title" data-i18n="summaryTitle">Your catch-up</h3><p id="results-subtitle" data-i18n="summaryHint">Your useful bits will show up here.</p></div></div>
+                <button id="copy-button" class="copy-button" type="button" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="6" width="9" height="11" rx="1.5"></rect><path d="M12.5 6V4.5A1.5 1.5 0 0 0 11 3H5.5A1.5 1.5 0 0 0 4 4.5v8A1.5 1.5 0 0 0 5.5 14H7"></path></svg><span data-i18n="copy">Copy</span></button>
+              </div>
+              <div id="empty-results" class="empty-results">
+                <div class="empty-illustration" aria-hidden="true"><span class="empty-star">✦</span><span class="empty-lines"><i></i><i></i><i></i></span><span class="empty-check">✓</span></div>
+                <p data-i18n="emptyTitle">A little clarity is one paste away.</p>
+                <span data-i18n="emptyHint">Highlights, action items, and decisions — all in one place.</span>
+              </div>
+              <div id="summary-content" class="summary-content" hidden>
+                <div class="summary-stat"><span class="stat-dot"></span><span id="summary-overview"></span></div>
+                <section class="summary-section"><h4><span class="category-icon highlight-icon">✦</span><span data-i18n="highlights">Highlights</span><span id="highlight-count" class="count-pill">0</span></h4><ul id="highlights-list"></ul></section>
+                <section class="summary-section"><h4><span class="category-icon action-icon">↗</span><span data-i18n="actions">Action items</span><span id="action-count" class="count-pill">0</span></h4><ul id="actions-list"></ul></section>
+                <section class="summary-section"><h4><span class="category-icon decision-icon">✓</span><span data-i18n="decisions">Decisions</span><span id="decision-count" class="count-pill">0</span></h4><ul id="decisions-list"></ul></section>
+                <p class="translation-note" data-i18n="translationNote">Labels are translated; original chat messages are kept as written.</p>
+              </div>
+            </section>
+          </div>
+          <p class="bottom-note"><span aria-hidden="true">ⓘ</span><span data-i18n="rulesNote">Rule-based summaries can miss context. Always double-check important details.</span></p>
+        </section>
+      </main>
+      <footer class="footer"><span>groupglance</span><span data-i18n="footerNote">A calmer way to catch up.</span><span data-i18n="footerPrivacy">Made for privacy · Not affiliated with WhatsApp</span></footer>
+    </div>
+  </body>
+</html>
